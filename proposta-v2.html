@@ -16,7 +16,7 @@ article{background:#06254a;color:white;padding:72px 0}article p{max-width:620px;
 @media(max-width:700px){.grid,.list,.detail,.cards{grid-template-columns:1fr}.inner{padding-bottom:132px}.hero h1{font-size:clamp(44px,11vw,64px)}.hero{padding-top:40px}.card{min-height:307px}.panel{padding:18px}.options{gap:6px 12px}.note a{display:block;margin:10px 0 0}.tabs button{font-size:13px}.service{font-size:17px}.lang{font-size:12px;padding:7px 9px}nav img{width:96px}nav{gap:9px}.outline{padding:8px 11px}.outline svg{display:none}.fields input{min-height:30px}.fields label{padding:9px 8px}article .btn{width:100%}footer .row{flex-wrap:wrap}.detail img{height:245px}.hero p{min-height:76px}}
 html{scroll-behavior:auto}.inner p,.tabs h3{overflow-wrap:anywhere}.tabs h3{padding-bottom:14px}.inner{background-image:linear-gradient(90deg,#021f43f5,#052747ad 65%,#00163150),url('imagem/marbarco.avif')}.inner:not(:has(+ main #pedido)){padding-bottom:52px}.panel select,dialog select{border:1px solid #cbd9e8;border-radius:10px;padding:12px;background:white}dialog select{width:100%;margin-top:12px}
 @media(min-width:961px){.hero .arrows{margin-bottom:5px}}
-</style></head><body><div id="app"></div><dialog id="modal" aria-labelledby="title"></dialog><script>
+#crm{max-width:1080px}#crm .row{flex-wrap:wrap;gap:14px}#crm .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}#crm .stats div{border-radius:11px;background:#eef5ff;color:#274b72}#crm .stats b{font:600 30px Arial;margin-top:8px;color:#073ca1}#crm .panel{border:1px solid #dfe9f3}#crm input[type=search]{width:min(100%,390px);background:#f7f9fc;padding:12px;border-radius:9px;font-weight:400}summary{cursor:pointer;padding:12px 0}.record form{margin:18px 0}.record[open]>summary{color:#154cb7}.grid>*{min-width:0}button:disabled{opacity:.6;cursor:wait}#crm .record p{padding:14px;background:#f4f8fc}dialog details{font-size:14px}#crm .panel{overflow-wrap:anywhere}#crm h3{margin-top:5px}.record .grid select{width:100%}</style></head><body><div id="app"></div><dialog id="modal" aria-labelledby="title"></dialog><script>
 
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const paths={plane:'M22 3Q20 1 17 4L13 8 3 6 1 8 10 12 6 17 2 17 1 18 6 20 8 23 9 22 9 18 14 14 18 23 20 21 18 11 22 7Q24 4 22 3Z',hotel:'M2 19V5M2 16H22V19M2 11H9V16M9 9H19Q22 9 22 12V16',case:'M2 7H22V21H2ZM8 7V3H16V7M2 12Q12 16 22 12M12 12V16',car:'M3 11L6 4H18L21 11V19H3ZM3 11H21M6 15H8M16 15H18M5 19V21M19 19V21',right:'M4 12H20M13 5L20 12 13 19',left:'M20 12H4M11 5L4 12 11 19',swap:'M3 8H20L16 4M21 16H4L8 20',phone:'M5 3H9L11 8 8 10Q10 15 15 17L17 14 22 16V20Q21 23 15 21Q4 17 2 6Q2 3 5 3Z',menu:'M2 6H22M2 12H22M2 18H22',info:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 11V17M12 7V7.3',doc:'M5 2H19V22H5ZM9 8H15M9 12H15M9 16H12'}
@@ -26,7 +26,6 @@ let en=localStorage.getItem('mh.lang')==='en',active=0,slide=0,mode='',pack='',d
 const t=(pt,eng)=>en?eng:pt, esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Africa/Maputo'})
 const dateFmt=d=>d.split('-').reverse().join('/')
-const read=k=>JSON.parse(localStorage.getItem('mh.v2.'+k)||'[]'),save=(k,v)=>localStorage.setItem('mh.v2.'+k,JSON.stringify(v))
 const service=()=>[
 ['voos','plane',t('Voos','Flights'),t('Bilhetes nacionais e internacionais','Domestic and international flights'),t('Compare horários, escalas e franquias de bagagem. Antes da emissão, o consultor apresenta o valor disponível e as condições de alteração e reembolso.','Compare schedules, connections and baggage allowances. Before ticketing, your consultant will explain the available fare, changes and refund conditions.')],
 ['hoteis','hotel',t('Hotéis','Hotels'),t('Quartos, localização e refeições','Rooms, location and meals'),t('Indique o hotel ou a zona pretendida. Podemos comparar quartos com cama de casal ou camas separadas, pequeno-almoço e condições de cancelamento.','Choose a hotel or area. We can compare double and twin rooms, breakfast options and cancellation terms.')],
@@ -51,7 +50,7 @@ function catalog(){return `<section class="white"><div class="wrap block"><div c
 function trips(){let live=read('offers').filter(o=>o.until>=today());return `<section class="wrap block"><div class="tag">${t('Pacotes de férias','Holiday packages')}</div><h2>${t('Que viagem tem em mente?','Where will you go next?')}</h2><p class="lead">${t('Ideias de viagem com duração flexível e preço sob consulta. Fotografias ilustrativas.','Flexible itinerary ideas, priced on request. Photos are illustrative.')}</p><div class="cards">${ideas().map(([name,img,style,d,n],i)=>`<a href="#pacotes/${i}" class="card"><img loading="lazy" src="imagem/destinos/${img}" alt=""><small>${style} · ${n}</small><strong>${name}</strong><p>${d}</p><span>${t('Personalizar pacote','Customise package')} ${icon('right')}</span></a>`).join('')}</div><h2 class="flat">${t('Promoções','Offers')}</h2>${live.length?live.map(o=>`<div class="panel"><h3>${esc(en?o.eng:o.pt)}</h3><p>${esc(en?o.de:o.dp)}</p><p>${t('Válida até','Valid through')} ${dateFmt(o.until)}</p><a class="more" href="#pacotes/oferta-${o.id}">${t('Pedir cotação','Request quote')} →</a></div>`).join(''):`<p>${t('Sem campanhas activas.','No active campaigns.')} <a class="more" href="#pacotes">${t('Pedir um pacote personalizado','Request a tailored package')} →</a></p>`}</section>`}
 function business(){return `<article id="business"><div class="wrap"><div class="tag">${t('Empresas · ONG · Projectos','Companies · NGOs · Projects')}</div><h2>${t('Viagens de trabalho<br>em Cabo Delgado e além.','Business travel<br>in Cabo Delgado and beyond.')}</h2><p>${t('Partilhe o itinerário e as necessidades da sua equipa. Preparamos uma proposta para toda a missão.','Share your itinerary and team requirements for a complete travel proposal.')}</p><div class="features">${[[0,t('Rotações de equipas','Team rotations'),t('Voos para grupos, mudanças de turno e deslocações individuais.','Flights for groups, shift changes and individual travel.')],[1,t('Logística no destino','Ground logistics'),t('Alojamento, recepção no aeroporto, transferes e viaturas.','Accommodation, airport reception, transfers and vehicles.')],[8,t('Voos charter','Charter flights'),t('Fretamento para missões com horários ou rotas específicos.','Charters for missions with specific schedules or routes.')]].map(([i,n,d])=>`<div>${icon(service()[i][1])}<h3>${n}</h3><p>${d}</p></div>`).join('')}</div><button id="corporate" class="btn">${t('Pedir proposta corporativa','Request a business proposal')} ${icon('right')}</button></div></article>`}
 function about(){return `<section class="wrap row about block"><img loading="lazy" src="imagem/Imagem3.jpeg.jpg" alt="${t('Equipa da M&H','M&H team')}"><div><div class="tag">${t('Sobre a M&H','About M&H')}</div><h2>${t('Uma equipa em Pemba, perto de si.','Your local team in Pemba.')}</h2><p>${t('Somos uma agência de viagens moçambicana. Ajudamos famílias, profissionais e organizações a comparar opções, compreender as condições dos bilhetes e preparar cada deslocação.','We are a Mozambican travel agency. We help families, professionals and organisations compare options, understand ticket conditions and plan each trip.')}</p><a href="#contactos">${t('Falar com a equipa','Talk to our team')} →</a></div></section>`}
-const footer=()=>`<footer><div class="wrap row"><div><a href="#inicio">${logo}</a><a class="admin" href="#gestao">${t('Gestão local · Prévia','Local management · Preview')}</a></div><div><b>Pemba, Cabo Delgado</b><br>${t('Segunda a sexta','Monday to Friday')} · 08h00–17h00<br>${t('Sábado','Saturday')} · 09h00–13h00</div><div><a href="tel:+258855557732">+258 85 555 7732</a><a href="mailto:travel@mh-globals.com">travel@mh-globals.com</a></div><a class="btn" target="_blank" rel="noopener" href="https://wa.me/258855557732">WhatsApp ${icon('right')}</a></div></footer>`
+const footer=()=>`<footer><div class="wrap row"><div><a href="#inicio">${logo}</a><a class="admin" href="#gestao">${t('Área da equipa','Staff area')}</a></div><div><b>Pemba, Cabo Delgado</b><br>${t('Segunda a sexta','Monday to Friday')} · 08h00–17h00<br>${t('Sábado','Saturday')} · 09h00–13h00</div><div><a href="tel:+258855557732">+258 85 555 7732</a><a href="mailto:travel@mh-globals.com">travel@mh-globals.com</a></div><a class="btn" target="_blank" rel="noopener" href="https://wa.me/258855557732">WhatsApp ${icon('right')}</a></div></footer>`
 const field=(key,label,ph='',type='text',extra='')=>`<label>${label}<input name="${key}" aria-label="${label}" placeholder="${ph}" type="${type}" required maxlength="110" ${extra}></label>`
 const choice=(key,label,opts)=>`<select name="${key}" aria-label="${label}">${opts.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select>`
 const area=(key,label,desc,required='')=>`<label class="wide">${label}<textarea maxlength="550" name="${key}" aria-label="${label}" placeholder="${desc}" ${required}></textarea></label>`
@@ -78,7 +77,7 @@ function formUI(i,values={}){
  choice('assist',t('Assistência','Assistance'),[t('Chegada','Arrival'),t('Partida','Departure'),t('Ligação','Connection')]),''][i]
  const pickup=field('pickup',t('Recolha','Pick-up'),t('Local','Location'))
  $('.fields').innerHTML=[route+dates,dest+field('hotel',t('Hotel ou zona','Hotel or area'),t('Nome ou flexível','Name or flexible'))+dt('start','Check-in')+dt('end','Check-out'),route+dates,pickup+field('drop',t('Destino','Drop-off'))+dt('start',t('Data','Date'))+field('time',t('Hora','Time'),'','time'),pickup+field('drop',t('Entrega','Drop-off'))+dt('start',t('Início','Start'))+dt('end',t('Fim','End')),field('nation',t('Nacionalidade','Nationality'))+dest+dates,route+dates,field('airport',t('Aeroporto','Airport'),'','text',city)+field('flight',t('Voo','Flight'),'TM460')+dt('start',t('Data','Date'))+field('time',t('Hora','Time'),'','time'),route+dates][i]+`<button class="btn">${t('Pedir cotação','Request quote')} ${icon('right')}</button>`
- $('.note').innerHTML=icon('info')+t('Reveja o pedido antes de o enviar por WhatsApp. Preços e disponibilidade sujeitos a confirmação.','Review before sending via WhatsApp. Prices and availability are subject to confirmation.')+`<a href="#${mode==='inicio'?s[i][0]:'servicos'}">${mode==='inicio'?t('Detalhes do serviço','Service details'):t('Todos os serviços','All services')} →</a>`
+ $('.note').innerHTML=icon('info')+t('Reveja o pedido antes de enviar à agência. Preços e disponibilidade sujeitos a confirmação.','Review before submitting to the agency. Prices and availability are subject to confirmation.')+`<a href="#${mode==='inicio'?s[i][0]:'servicos'}">${mode==='inicio'?t('Detalhes do serviço','Service details'):t('Todos os serviços','All services')} →</a>`
  const e=f.elements
  if(e.from){let btn=document.createElement('button');btn.type='button';btn.className='swap';btn.setAttribute('aria-label',t('Inverter rota','Swap route'));btn.innerHTML=icon('swap');e.from.parentNode.append(btn);btn.onclick=()=>{[e.from.value,e.to.value]=[e.to.value,e.from.value];e.to.setCustomValidity('')}}
  function sync(){
@@ -103,45 +102,88 @@ function lines(f){return Array.from(f.elements).filter(x=>x.name&&!x.disabled&&x
 function pop(title,body){modal.innerHTML=`<div class="row"><h2 id="title">${title}</h2><button id="close" aria-label="${t('Fechar','Close')}">×</button></div>${body}`;$('#close').onclick=()=>modal.close();if(!modal.open)modal.showModal();modal.scrollTop=0}
 function openDetails(corp,kids=0,data={}){
  const serviceName=corp?t('Proposta corporativa','Business proposal'):service()[active][2]
- const details=corp?field('org',t('Organização','Organisation'))+field('contact',t('Pessoa de contacto','Contact person'))+field('count',t('Viajantes','Travellers'),'','number','min="1"')+choice('support',t('Apoio','Support'),[t('Rotação de equipas','Team rotations'),t('Logística no destino','Ground logistics'),t('Voos charter','Charter flights'),t('Viagem completa','Full trip')])+area('mission',t('Itinerário, datas e necessidades','Itinerary, dates and requirements'),'','required'):Array.from({length:kids},(_,n)=>field('age'+n,t('Idade na partida · Criança ','Age on departure · Child ')+(n+1),'0–17','number','min="0" max="17"')).join('')+area('extra',t('Observações (opcional)','Notes (optional)'),t('Preferências, orçamento ou assistência especial','Preferences, budget or special assistance'))
- pop(serviceName,`<form id="extra">${corp?'':'<div id="summary">'+esc([pack,...lines($('#pedido'))].filter(Boolean).join('\n'))+'</div>'}${details}<p class="note">${t('Evite dados sensíveis. O pedido só é enviado quando confirmar no WhatsApp.','Avoid sensitive data. Your request is sent only when you confirm in WhatsApp.')}</p><button class="btn">${t('Rever mensagem','Review message')} →</button></form>`)
+ const details=field('client',t('Nome completo','Full name'))+field('phone',t('WhatsApp com indicativo','WhatsApp with country code'),'+258 8X XXX XXXX','tel','pattern="[+][0-9 ]{8,23}"')+(corp?field('org',t('Organização','Organisation'))+field('count',t('Viajantes','Travellers'),'','number','min="1"')+choice('support',t('Apoio','Support'),[t('Rotação de equipas','Team rotations'),t('Logística no destino','Ground logistics'),t('Voos charter','Charter flights'),t('Viagem completa','Full trip')])+area('mission',t('Itinerário, datas e necessidades','Itinerary, dates and requirements'),'','required'):Array.from({length:kids},(_,n)=>field('age'+n,t('Idade na partida · Criança ','Age on departure · Child ')+(n+1),'0–17','number','min="0" max="17"')).join('')+area('extra',t('Observações (opcional)','Notes (optional)'),t('Preferências, orçamento ou assistência especial','Preferences, budget or special assistance')))
+ pop(serviceName,`<form id="extra">${corp?'':'<div id="summary">'+esc([pack,...lines($('#pedido'))].filter(Boolean).join('\n'))+'</div>'}${details}<p class="note">${t('Evite dados sensíveis. Ao enviar à agência, os dados ficam registados para preparar e acompanhar a cotação.','Avoid sensitive data. When you submit to the agency, your details are stored to prepare and follow up on your quote.')}</p><button class="btn">${t('Rever mensagem','Review message')} →</button></form>`)
  let form=$('#extra');fill(form,data)
  form.onsubmit=event=>{
  event.preventDefault();if(!valid(form))return
  const values=Object.fromEntries(new FormData(form)),msg=[t('Olá, M&H Global Travel!','Hello, M&H Global Travel!'),t('Pedido de cotação · ','Quote request · ')+serviceName,'',...(corp?[]:[...(pack?[pack]:[]),...lines($('#pedido'))]),...lines(form)].join('\n')
- pop(t('Rever pedido','Review request'),`<div id="summary">${esc(msg)}</div><button id="edit">← ${t('Editar','Edit')}</button><a class="btn" target="_blank" rel="noopener" id="send" href="https://wa.me/258855557732?text=${encodeURIComponent(msg)}">${t('Continuar no WhatsApp','Continue to WhatsApp')} →</a><p class="note">${t('Pode guardar uma cópia de teste no painel deste navegador.','You can save a test copy to this browser’s dashboard.')}</p><button id="keep" class="more">${t('Guardar cópia local','Save local copy')}</button>`)
+
+ const phone=values.phone.replaceAll(' ','')
+ if(!/^\+[1-9]\d{7,14}$/.test(phone)){form.elements.phone.focus();alert(t('Use o indicativo internacional. Exemplo +258 85 555 7732','Use an international number such as +258 85 555 7732'));return}
+ const id=crypto.randomUUID()
+ const wa=(ref='')=>'<a class="btn" target="_blank" rel="noopener" href="https://wa.me/258855557732?text='+encodeURIComponent(msg+ref)+'">'+t('Continuar no WhatsApp','Continue to WhatsApp')+' →</a>'
+ pop(t('Rever pedido','Review request'),`<div id="summary">${esc(msg)}</div><button id="edit">← ${t('Editar','Edit')}</button><button id="submitRequest" class="btn">${t('Enviar à agência','Submit to agency')} →</button><p class="note" role="status" id="feedback">${t('O envio regista o pedido na prévia privada. Não emite bilhetes.','Submission saves a request in the private preview. No tickets are issued.')}</p><details><summary>${t('Preferir apenas WhatsApp','Use WhatsApp only')}</summary>${wa()}</details>`)
  $('#edit').onclick=()=>openDetails(corp,kids,values)
- $('#keep').onclick=()=>{save('leads',[{id:crypto.randomUUID(),date:today(),name:serviceName,msg,state:0,owner:''},...read('leads')]);$('#keep').disabled=true;$('#keep').textContent=t('Guardado em Gestão local','Saved to local management')}
+ $('#submitRequest').onclick=async e=>{
+ const b=e.currentTarget;b.disabled=true;$('#edit').disabled=true
+ try{
+ await api('request',{id,name:values.client,phone,service:serviceName,body:msg})
+ if(!b.isConnected||!modal.open)return
+ pop(t('Pedido recebido','Request received'),'<p>'+t('Referência','Reference')+' <b>#'+id.slice(0,8)+'</b></p><p>'+t('A equipa irá analisar o pedido. A emissão depende da confirmação da tarifa e da disponibilidade.','The team will review your request. Ticketing is subject to fare and availability confirmation.')+'</p>'+wa(' #'+id.slice(0,8)))
+ }catch(err){if(b.isConnected){$('#feedback').textContent=problem(err);b.disabled=false;$('#edit').disabled=false}}
+ }
+
  }
 }
-let filter='all',editing=''
-function admin(){
- const leads=read('leads'),offers=read('offers'),st=statuses()
- return `<section class="wrap block"><div class="panel"><h3>${t('Acompanhamento de pedidos','Request tracking')}</h3><p>${t('Apenas cópias guardadas explicitamente na revisão. Não confirma envios nem vendas. Use dados fictícios.','Only copies explicitly saved during review. This does not confirm messages or sales. Use fictional data.')}</p><div class="stats">${st.map((n,i)=>'<div>'+n+'<b>'+leads.filter(l=>l.state===i).length+'</b></div>').join('')}</div><div class="row"><select id="filter" aria-label="${t('Estado','Status')}"><option value="all">${t('Todos os estados','All statuses')}</option>${st.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')}</select><a class="more" href="#inicio">${t('Criar pedido','Create request')} →</a></div><div id="rows"></div></div>
- <div class="panel"><h3>${t('Campanhas de férias','Holiday campaigns')}</h3><p>${t('Uma campanha guardada aparece em Pacotes neste navegador até ao fim da data indicada, hora de Maputo.','Saved offers appear under Packages in this browser through the selected date, Maputo time.')}</p><form class="grid" id="offer">${field('pt','Título · PT')+field('eng','Title · EN')+area('dp','Condições · PT','','required')+area('de','Terms · EN','','required')+field('until',t('Validade','Valid through'),'','date','min="'+today()+'"')}<button class="btn">${t('Guardar campanha','Save campaign')}</button></form><br>${offers.map(o=>`<div class="record row"><b>${esc(en?o.eng:o.pt)} · ${dateFmt(o.until)} · ${o.until<today()?t('Expirada','Expired'):t('Activa','Active')}</b><button class="more" data-change="${o.id}">${t('Editar','Edit')}</button><button class="danger" data-remove="${o.id}">${t('Remover','Remove')}</button></div>`).join('')}<a href="#ferias" class="more">${t('Ver pacotes e promoções','See packages and offers')} →</a></div></section>`
+let editing='',offers=[],dashboard,filter='all',query='',generation=0
+const read=()=>offers
+async function api(path,data){
+ const r=await fetch('/api/'+path,data?{method:'POST',headers:{'Content-Type':'application/json','X-MH':'1'},body:JSON.stringify(data)}:{cache:'no-store'})
+ if(!r.ok||!r.headers.get('content-type')?.includes('application/json'))throw Error(r.status)
+ return r.json()
 }
-function manage(){
- const st=statuses()
+const problem=e=>({'401':t('Inicie sessão para continuar.','Please sign in.'),'403':t('Esta conta não tem permissão para esta operação.','This account lacks permission.'),'409':t('Registo alterado. Actualize o painel antes de editar.','Record changed. Refresh before editing.'),'400':t('Confira os campos e a validade.','Check all fields and validity.')})[e.message]||t('Serviço indisponível. Tente novamente.','Service unavailable. Try again.')
+const roles=()=>({admin:t('Administrador','Administrator'),consultant:t('Consultor','Consultant'),marketing:'Marketing',disabled:t('Suspenso','Suspended')})
+const stages=()=>({draft:t('Rascunho','Draft'),review:t('Em aprovação','For approval'),live:t('Publicada','Published'),archived:t('Arquivada','Archived')})
+const sel=(name,labels,selected)=>'<select aria-label="'+name+'" name="'+name+'">'+Object.entries(labels).map(([v,n])=>'<option value="'+esc(v)+'" '+(String(selected)===v?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'
+const stamp=s=>new Date(s).toLocaleString(en?'en-GB':'pt-PT',{timeZone:'Africa/Maputo',dateStyle:'short',timeStyle:'short'})
+const admin=()=>'<section class="wrap block" id="crm" aria-live="polite">…</section>'
+async function manage(){
+ const root=$('#crm'),seq=++generation
+ try{
+ const d=await api('dashboard')
+ if(!root.isConnected||generation!==seq)return
+ dashboard=d
+ const a=d.role==='admin',people=d.people||[],r=d.requests||[],unique=new Set(r.map(x=>x.phone)).size
+ let h=`<div class="panel row"><div><strong>${roles()[d.role]}</strong><br>${esc(d.email)}</div><button id="refresh" class="more">↻ ${t('Actualizar','Refresh')}</button><a href="/signout-with-chatgpt?return_to=/" target="_top">${t('Sair','Sign out')}</a></div>`
+ if(d.requests){
+ h+=`<section class="panel"><h3>${t('Actividade comercial','Sales overview')}</h3><div class="stats">${[t('Pedidos','Requests'),t('Clientes','Clients'),...statuses(),t('Conversão','Conversion')].map((n,i)=>'<div>'+n+'<b>'+[r.length,unique,...statuses().map((_,j)=>r.filter(x=>x.state===j).length),r.length?(100*r.filter(x=>x.state===3).length/r.length).toFixed(1)+'%':'—'][i]+'</b></div>').join('')}</div><p class="note">${t('Conversão = pedidos confirmados / total de pedidos visíveis. Horas de Maputo.','Conversion = confirmed requests / all visible requests. Maputo time.')}</p><div class="row"><input type="search" id="search" placeholder="${t('Nome, telefone ou referência','Name, phone or reference')}" value="${esc(query)}">${sel('status',{all:t('Todos os estados','All statuses'),...statuses()},filter)}</div><div id="rows"></div></section>`
+ }
+ if(d.offers){
+ h+=`<section class="panel"><h3>${t('Campanhas de férias','Holiday campaigns')}</h3><p>${t('Marketing prepara a campanha. O administrador aprova e publica. A campanha expira no fim da data indicada em Maputo.','Marketing prepares offers. Administrators approve and publish. Offers expire at the end of the selected date in Maputo.')}</p><form class="grid" id="offer">${field('pt','Título · PT')+field('eng','Title · EN')+area('dp','Condições · PT','','required')+area('de','Terms · EN','','required')+field('until',t('Validade','Valid through'),'','date')}${sel('status',a?stages():{draft:stages().draft,review:stages().review},'draft')}<button class="btn">${t('Guardar campanha','Save campaign')}</button><button type="reset">${t('Nova campanha','New campaign')}</button></form><br>${d.offers.map(o=>`<div class="record row"><b>${esc(en?o.eng:o.pt)} · ${dateFmt(o.until)} · ${o.until<today()?t('Expirada','Expired'):stages()[o.status]}</b>${a||['draft','review'].includes(o.status)?'<button class="more" data-change="'+o.id+'">'+t('Abrir e editar','Open and edit')+'</button>':''}</div>`).join('')}<a class="more" href="#ferias">${t('Ver campanhas publicadas','View published offers')} →</a></section>`
+ }
+ if(a){
+ h+=`<section class="panel"><h3>${t('Equipa e permissões','Team access')}</h3>${people.map(p=>'<div class="record">'+esc(p.email)+' · '+roles()[p.role]+'</div>').join('')}${d.owner?`<p class="note">${t('Use o e-mail da conta de acesso. A permissão interna não envia convites nem altera o acesso à prévia privada.','Use the sign-in email. Internal roles do not send invitations or change private preview access.')}</p><form id="member" class="grid">${field('email','E-mail','','email')}${sel('role',roles(),'consultant')}<button class="btn wide">${t('Definir perfil','Set role')}</button></form>`:''}</section>`
+ }
+ root.innerHTML=h
+ $('#refresh').onclick=manage
+ if(d.requests){
+ const agents=Object.fromEntries(people.filter(p=>['admin','consultant'].includes(p.role)).map(p=>[p.email,p.email]))
  function rows(){
- let list=read('leads').filter(l=>filter==='all'||l.state===Number(filter))
- $('#rows').innerHTML=list.map(l=>`<div class="record" data-id="${l.id}"><div class="row"><b>${esc(l.name)} · ${dateFmt(l.date)}</b>${choice('state',t('Estado','Status'),st)}<label>${t('Consultor','Consultant')}<input maxlength="55" value="${esc(l.owner)}"></label><button class="danger">${t('Remover','Remove')}</button></div><details><summary>${t('Mensagem','Message')}</summary><p>${esc(l.msg)}</p></details></div>`).join('')||'<p class="note">'+t('Sem pedidos neste estado.','No requests in this view.')+'</p>'
- all('[data-id]').forEach((el,i)=>{
- const l=list[i],sel=el.querySelector('select')
- sel.value=l.state
- function update(){save('leads',read('leads').map(x=>x.id===l.id?l:x))}
- el.querySelector('input').oninput=e=>{l.owner=e.target.value;update()}
- sel.onchange=()=>{l.state=Number(sel.value);update();render(true)}
- el.querySelector('button').onclick=()=>remove('leads',l.id)
- })
+ const items=r.filter(x=>(filter==='all'||x.state===+filter)&&[x.name,x.phone,x.id,x.agent,x.service].join(' ').toLowerCase().includes(query.toLowerCase().trim()))
+ $('#rows').innerHTML=items.map(x=>`<details class="record"><summary><b>${esc(x.name)} · ${esc(x.service)}</b> · ${statuses()[x.state]} · ${stamp(x.created)} · #${x.id.slice(0,8)}</summary><p>${esc(x.body)}</p><a class="more" target="_blank" rel="noopener" href="https://wa.me/${x.phone.slice(1)}">WhatsApp · ${esc(x.phone)}</a><form data-request="${x.id}" class="grid">${sel('state',statuses(),x.state)}${a?sel('agent',{'':t('Sem atribuição','Unassigned'),...agents},x.agent):'<span>'+t('Ao guardar, assume este pedido.','Saving assigns this request to you.')+'</span>'}${area('note',t('Nota interna','Internal note'),t('Registe o contacto ou o próximo passo','Log a contact or next step'))}<button class="btn wide">${t('Actualizar pedido','Update request')}</button></form><h3>${t('Histórico do cliente','Client history')}</h3>${r.filter(y=>y.phone===x.phone).map(y=>'<details><summary>'+stamp(y.created)+' · '+esc(y.service)+' · #'+y.id.slice(0,8)+'</summary>'+d.history.filter(l=>l.request_id===y.id).map(l=>'<p>'+stamp(l.at)+' · '+esc(l.actor)+'<br>'+esc(l.note)+'</p>').join('')+'</details>').join('')}</details>`).join('')||'<p class="note">'+t('Sem pedidos.','No requests.')+'</p>'
+ all('[data-request]').forEach(f=>{let record=r.find(x=>x.id===f.dataset.request);f.onsubmit=e=>post(e,'update',{id:record.id,version:record.version,state:+f.elements.state.value})})
  }
- function remove(k,id){if(confirm(t('Remover este registo local?','Remove this local record?'))){save(k,read(k).filter(x=>x.id!==id));editing='';render(true)}}
- $('#filter').value=filter;$('#filter').onchange=e=>{filter=e.target.value;rows()};rows()
- const f=$('#offer')
- const edit=id=>{editing=id;fill(f,read('offers').find(x=>x.id===id)||{});f.elements.pt.focus()}
- if(editing)edit(editing)
- all('[data-change]').forEach(b=>b.onclick=()=>edit(b.dataset.change))
- all('[data-remove]').forEach(b=>b.onclick=()=>remove('offers',b.dataset.remove))
- f.onsubmit=e=>{e.preventDefault();if(!valid(f))return;const o={...Object.fromEntries(new FormData(f)),id:editing||crypto.randomUUID()};save('offers',[o,...read('offers').filter(x=>x.id!==o.id)]);editing='';render(true);$('#offer').scrollIntoView()}
+ $('#search').oninput=e=>{query=e.target.value;rows()};$('.panel select[name=status]').onchange=e=>{filter=e.target.value;rows()};rows()
+ }
+ if(d.offers){
+ const f=$('#offer');editing=''
+ all('[data-change]').forEach(b=>b.onclick=()=>{editing=b.dataset.change;fill(f,d.offers.find(x=>x.id===editing));f.elements.pt.focus()})
+ f.onreset=()=>{editing=''}
+ f.onsubmit=e=>post(e,'campaign',{id:editing||crypto.randomUUID(),version:d.offers.find(x=>x.id===editing)?.version})
+ }
+ if($('#member'))$('#member').onsubmit=e=>post(e,'staff',{})
+ }catch(e){root.innerHTML='<div class="panel">'+problem(e)+' <a class="more" href="/signin-with-chatgpt?return_to=/%23gestao" target="_top">'+t('Entrar com ChatGPT','Sign in with ChatGPT')+'</a></div>'}
+}
+async function post(e,path,meta){
+ e.preventDefault();const f=e.target;if(!valid(f))return
+ const b=f.querySelector('.btn');b.disabled=true
+ try{
+ await api(path,{...Object.fromEntries(new FormData(f)),...meta})
+ if(path==='campaign')offers=await api('offers')
+ if(mode==='gestao'){await manage();$('#crm').insertAdjacentHTML('afterbegin','<p role="status">'+t('Alterações guardadas.','Changes saved.')+'</p>')}
+ }catch(err){alert(problem(err));b.disabled=false}
 }
 function render(keep=false){
  const old=keep?window.scrollY:0
@@ -159,7 +201,7 @@ function render(keep=false){
  if(promo){pack=en?promo.eng:promo.pt;description=esc(en?promo.de:promo.dp)}
  }
  body=shell()+(idx===2?trips():'')+catalog()
- }else if(mode==='gestao'){heading=t('Gestão local','Local management');description=t('Prévia privada. Os dados ficam apenas neste navegador e podem perder-se se limpar o armazenamento.','Private preview. Data stays in this browser and may be lost if storage is cleared.');body=admin()}
+ }else if(mode==='gestao'){heading=t('Gestão comercial','Sales dashboard');description=t('Pedidos, clientes e campanhas da M&H Global Travel.','M&H Global Travel requests, clients and campaigns.');body=admin()}
  else if(mode==='ferias'){heading=t('Pacotes e promoções','Packages and offers');body=trips()}
  else if(mode==='empresas'){heading=t('Empresas e ONG','Business & NGOs');body=business()+catalog()}
  else if(mode==='sobre'){heading=t('Sobre nós','About us');body=about()+business()}
@@ -175,12 +217,12 @@ function render(keep=false){
  $('#links').onclick=()=>{$('#links').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}
  $('#lang').onclick=()=>{
  if($('#pedido'))draft[active]=Object.fromEntries(new FormData($('#pedido')))
- const offer=$('#offer')?Object.fromEntries(new FormData($('#offer'))):null
- en=!en;localStorage.setItem('mh.lang',en?'en':'pt');render(true);if(offer)fill($('#offer'),offer)
+ 
+ en=!en;localStorage.setItem('mh.lang',en?'en':'pt');render(true)
  }
  window.scrollTo({top:old,behavior:'instant'})
 }
 window.onhashchange=()=>{modal.close();const f=$('#pedido');draft=f&&mode==='inicio'&&location.hash==='#'+service()[active][0]?{[active]:Object.fromEntries(new FormData(f))}:{};editing='';render()}
 render()
-
+api('offers').then(data=>{offers=data;if(data.length&&['inicio','ferias','pacotes'].includes(mode)&&!modal.open){if($('#pedido'))draft[active]=Object.fromEntries(new FormData($('#pedido')));render(true)}}).catch(()=>{document.querySelectorAll('.lead').forEach(el=>el.textContent=t('Promoções temporariamente indisponíveis.','Offers temporarily unavailable.'))})
 </script></body></html>

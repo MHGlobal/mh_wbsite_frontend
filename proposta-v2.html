@@ -9,73 +9,178 @@ article{background:#06254a;color:white;padding:72px 0}article p{max-width:620px;
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .arrows{background:#041b36a8;padding:5px 6px 5px 16px;border-radius:32px}
 @media(max-width:650px){header{box-shadow:inset 0 0 0 1000px #001c3d4d}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0}.tabs button{padding:10px 0 8px;justify-content:center;font-size:13px}.hero p{text-shadow:0 1px 5px #00234c}.arrows{padding:3px 4px 3px 12px}}
-</style></head>
-<body><header id="inicio"><div class="wrap"><nav><a href="#inicio"><img src="imagem/LOGO BRANCO COMPLETO.png" alt="M&H Global Travel"></a><div class="links" id="links"><a href="#pedido">Serviços</a><a href="#viagens">Experiências</a><a href="#empresas">Empresas e ONG</a><a href="#sobre">Sobre nós</a></div><a class="btn outline" href="#contactos"><i data-i="phone"></i> Contactos</a><button type="button" class="mobile" id="menu" aria-label="Menu" aria-expanded="false"><i data-i="menu"></i></button></nav>
-<div class="hero row"><div><div class="tag">Pemba · Moçambique</div><h1>De Pemba<br><em>para o mundo.</em></h1><p id="caption">Voos, alojamento e férias à sua medida, com o apoio de um consultor em cada etapa da viagem.</p></div><div class="arrows"><span id="counter">01 / 03</span><button aria-label="Imagem anterior" id="prev"><i data-i="left"></i></button><button aria-label="Imagem seguinte" id="next"><i data-i="right"></i></button></div></div></div></header>
-<main><form class="wrap" id="pedido"><div class="tabs" role="tablist" aria-label="Serviço"></div><div class="options"></div><div class="fields"></div><p class="note"><i data-i="info"></i> Reveja o pedido antes de o enviar por WhatsApp. A equipa confirmará os preços e a disponibilidade.</p></form>
-<section class="wrap block" id="viagens"><div class="tag">Inspiração para viajar</div><h2>Que viagem tem em mente?</h2><div class="cards">
-<button class="card" data-theme="Praia e descanso"><img loading="lazy" src="imagem/destinos/Capetown.jpg" alt=""><strong>Praia e descanso</strong><span>Planear férias <i data-i="right"></i></span></button>
-<button class="card" data-theme="Cidades e cultura"><img loading="lazy" src="imagem/destinos/Lisboa.avif" alt=""><strong>Cidades e cultura</strong><span>Planear uma escapadinha <i data-i="right"></i></span></button>
-<button class="card" data-theme="Mergulho e aventura"><img loading="lazy" src="imagem/destinos/dubai.avif" alt=""><strong>Mergulho e aventura</strong><span>Planear uma aventura <i data-i="right"></i></span></button></div></section>
-<article id="empresas"><div class="wrap"><div class="tag">Empresas · ONG · Projectos</div><h2>Viagens de trabalho<br>em Cabo Delgado e além.</h2><p>Partilhe o itinerário e as necessidades da sua equipa. A M&H prepara uma proposta para a sua missão, desde a partida até ao regresso.</p>
-<div class="features"><div><i data-i="plane"></i><h3>Rotações de equipas</h3><p>Coordenação de voos para grupos, mudanças de turno e deslocações individuais.</p></div><div><i data-i="hotel"></i><h3>Logística no destino</h3><p>Alojamento, recepção no aeroporto, transferes e aluguer de viaturas para a equipa.</p></div><div><i data-i="case"></i><h3>Voos charter</h3><p>Pedidos de fretamento para missões com horários, rotas ou dimensão de grupo específicos.</p></div></div><button id="corporate" class="btn">Pedir proposta corporativa <i data-i="right"></i></button></div></article>
-<section id="sobre" class="wrap row about block"><img loading="lazy" src="imagem/Imagem3.jpeg.jpg" alt="Equipa da M&H Global Travel num evento"><div><div class="tag">Sobre a M&H</div><h2>Uma equipa em Pemba, perto de si.</h2><p>Somos uma agência de viagens moçambicana. Ajudamos famílias, profissionais e organizações a comparar opções, compreender as condições dos bilhetes e preparar cada deslocação.</p><a href="#contactos">Falar com a equipa <i data-i="right"></i></a></div></section></main>
-<footer id="contactos"><div class="wrap row"><img src="imagem/LOGO BRANCO COMPLETO.png" alt="M&H Global Travel"><div><b>Pemba, Cabo Delgado</b><br>Segunda a sexta · 08h00–17h00<br>Sábado · 09h00–13h00</div><div><a href="tel:+258855557732">+258 85 555 7732</a><a href="mailto:travel@mh-globals.com">travel@mh-globals.com</a></div><a class="btn" target="_blank" rel="noopener" href="https://wa.me/258855557732">WhatsApp <i data-i="right"></i></a></div></footer>
-<datalist id="cities"></datalist><dialog id="modal"><div class="row"><h2 id="title"></h2><button id="close" aria-label="Fechar">×</button></div><form id="company"></form><div id="review"><div id="summary"></div><button id="edit">← Alterar dados</button><a class="btn" target="_blank" rel="noopener" id="send">Continuar no WhatsApp <i data-i="right"></i></a><p class="note">O envio só acontece quando confirmar a mensagem no WhatsApp.</p></div></dialog>
-<script>
+[hidden]{display:none!important}.links{gap:23px}.lang{border:1px solid #ffffff88;border-radius:22px;padding:7px 13px;font-weight:bold}.inner{min-height:0;padding:0 0 142px;background-position:center 55%}.inner h1{font-size:clamp(39px,5vw,72px);margin:23px 0 10px}.inner p{max-width:620px;text-shadow:0 1px 5px #002040}.crumb{display:inline-block;margin-top:34px;font-size:14px}.options{flex-wrap:wrap;gap:14px}.options select{padding:4px 1px}.fields{grid-template-columns:repeat(4,minmax(0,1fr)) auto}.fields label{display:flex;flex-direction:column;justify-content:center}.fields input{max-width:100%}.fields .btn{min-height:59px}.fields.short{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+#pedido h3{padding-top:22px}.note a,.more{color:#064fcf;font-weight:bold}.note a{display:inline-block;margin-left:10px}.list{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px}.service{border-top:1px solid #cbd9e8;padding:22px 0;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;font-size:19px;font-weight:bold}.service svg{color:#104fe0}.service small{display:block;color:#546881;font-size:14px;font-weight:400;margin-top:4px}.white{background:white}.card{min-height:355px}.card small{position:absolute;top:17px;left:17px;padding:6px 13px;border-radius:24px;color:#fff;background:#06254ad9;z-index:2}.card p{position:relative;z-index:1;margin:8px 0 17px;font-size:15px}.card:after{background:linear-gradient(transparent 8%,#011936f5 96%)}.card span{font-weight:bold}.flat{padding:28px 0 0}.lead{max-width:730px;margin:-10px 0 26px;color:#45617e}.panel{padding:26px;border-radius:16px;background:white;box-shadow:0 6px 30px #0029460d;margin-bottom:24px;overflow-wrap:anywhere}.panel h3{margin-bottom:13px}.panel p{margin-bottom:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wide{grid-column:1/-1}.panel select{background:white;max-width:100%;padding:7px;border-radius:6px}.panel label select{padding:4px 0}.panel .row{flex-wrap:wrap;gap:12px}.admin{color:#c7e4ff;font-size:13px;margin-top:10px}.stats{display:flex;gap:16px;flex-wrap:wrap;margin:15px 0}.stats div{flex:1;background:#eaf2ff;padding:14px;min-width:120px}.stats b{font-size:26px;display:block}.danger{color:#ad3035}.record{padding:16px 0;border-top:1px solid #dfe6ee}.record b{overflow-wrap:anywhere}.record p{white-space:pre-line}.detail{display:grid;grid-template-columns:1fr 1fr;gap:36px}.detail img{width:100%;height:100%;max-height:350px;object-fit:cover;border-radius:17px}.detail p{margin-bottom:14px}.detail a{display:inline-flex}.hero p{min-height:57px}.hero h1{font-size:clamp(55px,6vw,92px)}.hero{padding-top:64px}.tabs{gap:27px}.hero .arrows{flex-shrink:0}.tabs button{flex-shrink:0}dialog{max-height:90dvh}.actions{flex-wrap:wrap}a:focus-visible,button:focus-visible{outline:3px solid #149da4;outline-offset:3px}
+@media(max-width:1100px){.fields,.fields.short{grid-template-columns:repeat(4,minmax(0,1fr))}.fields.short{grid-template-columns:repeat(3,minmax(0,1fr))}.links{gap:14px}nav{gap:12px;font-size:14px}.list{grid-template-columns:1fr 1fr}.tabs{gap:19px}}
+@media(max-width:960px){.mobile{display:block}.links{display:none}.links.open{display:grid;position:absolute;top:78px;background:#06254a;z-index:5;left:0;right:0;padding:24px 6%}.lang{margin-left:auto}.outline{margin-left:0}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0}.tabs button{justify-content:center;padding:11px 0}.fields,.fields.short{grid-template-columns:1fr 1fr}.fields.short label:nth-child(3){grid-column:1/-1}.card{padding:16px}.card strong{font-size:27px}}
+@media(max-width:700px){.grid,.list,.detail,.cards{grid-template-columns:1fr}.inner{padding-bottom:132px}.hero h1{font-size:clamp(44px,11vw,64px)}.hero{padding-top:40px}.card{min-height:307px}.panel{padding:18px}.options{gap:6px 12px}.note a{display:block;margin:10px 0 0}.tabs button{font-size:13px}.service{font-size:17px}.lang{font-size:12px;padding:7px 9px}nav img{width:96px}nav{gap:9px}.outline{padding:8px 11px}.outline svg{display:none}.fields input{min-height:30px}.fields label{padding:9px 8px}article .btn{width:100%}footer .row{flex-wrap:wrap}.detail img{height:245px}.hero p{min-height:76px}}
+html{scroll-behavior:auto}.inner p,.tabs h3{overflow-wrap:anywhere}.tabs h3{padding-bottom:14px}.inner{background-image:linear-gradient(90deg,#021f43f5,#052747ad 65%,#00163150),url('imagem/marbarco.avif')}.inner:not(:has(+ main #pedido)){padding-bottom:52px}.panel select,dialog select{border:1px solid #cbd9e8;border-radius:10px;padding:12px;background:white}dialog select{width:100%;margin-top:12px}
+@media(min-width:961px){.hero .arrows{margin-bottom:5px}}
+</style></head><body><div id="app"></div><dialog id="modal" aria-labelledby="title"></dialog><script>
+
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const paths={plane:'M22 3Q20 1 17 4L13 8 3 6 1 8 10 12 6 17 2 17 1 18 6 20 8 23 9 22 9 18 14 14 18 23 20 21 18 11 22 7Q24 4 22 3Z',hotel:'M2 19V5M2 16H22V19M2 11H9V16M9 9H19Q22 9 22 12V16',case:'M2 7H22V21H2ZM8 7V3H16V7M2 12Q12 16 22 12M12 12V16',car:'M3 11L6 4H18L21 11V19H3ZM3 11H21M6 15H8M16 15H18M5 19V21M19 19V21',right:'M4 12H20M13 5L20 12 13 19',left:'M20 12H4M11 5L4 12 11 19',swap:'M3 8H20L16 4M21 16H4L8 20',phone:'M5 3H9L11 8 8 10Q10 15 15 17L17 14 22 16V20Q21 23 15 21Q4 17 2 6Q2 3 5 3Z',menu:'M2 6H22M2 12H22M2 18H22',info:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 11V17M12 7V7.3',doc:'M5 2H19V22H5ZM9 8H15M9 12H15M9 16H12'}
 function icon(i){return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>'}
-all('[data-i]').forEach(x=>x.outerHTML=icon(x.dataset.i))
-$('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('#links').classList.toggle('open'))
-$('#links').onclick=()=>{$('#links').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}
-let slide=0
-const pics=['marbarco.avif','destinos/Capetown.jpg','destinos/Lisboa.avif'],captions=[$('#caption').textContent,'Escolha as datas das suas férias. Tratamos dos voos, do hotel e dos transferes.','Combine os seus compromissos profissionais com tempo para conhecer uma nova cidade.']
-function show(n){slide=(n+3)%3;$('header').style.backgroundImage='linear-gradient(90deg,#001639eb,#00264d88 43%,transparent 86%),linear-gradient(#02193380,transparent 42%),url("imagem/'+pics[slide]+'")';$('#counter').textContent='0'+(slide+1)+' / 03';$('#caption').textContent=captions[slide]}
-$('#prev').onclick=()=>show(slide-1);$('#next').onclick=()=>show(slide+1)
-$('#cities').innerHTML='Pemba POL,Maputo MPM,Nampula APL,Beira BEW,Tete TET,Nacala MNC,Quelimane UEL,Johannesburg JNB,Cidade do Cabo CPT,Lisboa LIS,Dar es Salaam DAR,Zanzibar ZNZ,Dubai DXB,Nairobi NBO,Doha DOH,Luanda LAD,Addis Abeba ADD,Londres LHR'.split(',').map(x=>'<option value="'+x.slice(0,-4)+' ('+x.slice(-3)+')">').join('')
-const services=['Voos','Hotéis','Pacotes','Transferes','Viaturas','Outros'],icons=['plane','hotel','case','car','car','doc']
-$('.tabs').innerHTML=services.map((s,i)=>'<button type="button" role="tab">'+icon(icons[i])+s+'</button>').join('')
-const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Africa/Maputo'})
-const field=(s,p='',type='text',extra='')=>'<label>'+s+'<input required name="'+s+'" type="'+type+'" placeholder="'+p+'" '+extra+'></label>'
-const date=s=>field(s,'','date','min="'+today+'"')
-const select=(name,values)=>'<select aria-label="'+name+'" name="'+name+'">'+values.map(x=>'<option>'+x+'</option>').join('')+'</select>'
-let active=0,theme='',corp=false
-function render(i,t=''){
- active=i;theme=t
- all('[role=tab]').forEach((el,k)=>el.setAttribute('aria-selected',k===i))
- $('.options').innerHTML=(i===0?select('Viagem',['Ida e volta','Só ida']):'')+select('Adultos',Array.from({length:10},(_,k)=>(k+1)+(k?' adultos':' adulto')))+select('Crianças',['Sem crianças','1 criança','2 crianças','3 crianças','4 crianças','5 crianças'])+[select('Classe',['Económica','Executiva','Primeira classe'])+select('Bagagem',['Com bagagem','Sem bagagem']),select('Quartos',['1 quarto','2 quartos','3 quartos','4 quartos']),select('Preferência',t?[t,'Flexível']:['Flexível','Praia e descanso','Cidades e cultura','Mergulho e aventura']),select('Serviço',['Só ida','Ida e volta']),select('Condutor',['Sem motorista','Com motorista']),select('Serviço',['Vistos','Seguro de viagem','Meet & Assist','Voo charter'])][i]
- const city='list="cities"',route=field('Origem','De onde?','text',city+' value="Pemba (POL)"')+field('Destino','Para onde?','text',city)
- $('.fields').innerHTML=[route+date('Partida')+date('Regresso'),field('Destino','Cidade','text',city)+field('Hotel','Nome ou flexível')+date('Entrada')+date('Saída'),route+date('Partida')+date('Regresso'),field('Recolha','Aeroporto ou hotel')+field('Destino','Local')+date('Data')+field('Hora','','time'),field('Recolha','Local')+field('Entrega','Local')+date('Início')+date('Fim'),route+date('Data')+field('Detalhes','Indique o pedido')][i]+'<button class="btn">Pedir cotação '+icon('right')+'</button>'
- if([0,2,5].includes(i)){
- const a=$('.fields input'),b=all('.fields input')[1],btn=document.createElement('button')
- btn.type='button';btn.className='swap';btn.setAttribute('aria-label','Inverter rota');btn.innerHTML=icon('swap');a.parentNode.append(btn);btn.onclick=()=>{[a.value,b.value]=[b.value,a.value];b.setCustomValidity('')}
- a.oninput=b.oninput=()=>b.setCustomValidity(a.value.trim().toLowerCase()===b.value.trim().toLowerCase()?'Escolha um destino diferente da origem.':'')
+const app=$('#app'),modal=$('#modal'),logo='<img src="imagem/LOGO BRANCO COMPLETO.png" alt="M&H Global Travel">'
+let en=localStorage.getItem('mh.lang')==='en',active=0,slide=0,mode='',pack='',draft={}
+const t=(pt,eng)=>en?eng:pt, esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Africa/Maputo'})
+const dateFmt=d=>d.split('-').reverse().join('/')
+const read=k=>JSON.parse(localStorage.getItem('mh.v2.'+k)||'[]'),save=(k,v)=>localStorage.setItem('mh.v2.'+k,JSON.stringify(v))
+const service=()=>[
+['voos','plane',t('Voos','Flights'),t('Bilhetes nacionais e internacionais','Domestic and international flights'),t('Compare horários, escalas e franquias de bagagem. Antes da emissão, o consultor apresenta o valor disponível e as condições de alteração e reembolso.','Compare schedules, connections and baggage allowances. Before ticketing, your consultant will explain the available fare, changes and refund conditions.')],
+['hoteis','hotel',t('Hotéis','Hotels'),t('Quartos, localização e refeições','Rooms, location and meals'),t('Indique o hotel ou a zona pretendida. Podemos comparar quartos com cama de casal ou camas separadas, pequeno-almoço e condições de cancelamento.','Choose a hotel or area. We can compare double and twin rooms, breakfast options and cancellation terms.')],
+['pacotes','case',t('Pacotes','Packages'),t('Férias desenhadas à sua medida','Tailored holidays'),t('Receba uma proposta com voos, alojamento, transferes e actividades discriminados. Indique o seu orçamento e as preferências de viagem.','Request an itemised proposal for flights, accommodation, transfers and activities. Share your budget and preferences.')],
+['transferes','car',t('Transferes','Transfers'),t('Do aeroporto ao seu destino','From the airport to your destination'),t('Indique o ponto de encontro, destino e hora local. Se chega de avião, acrescente o número do voo e a quantidade de bagagem.','Tell us where to meet you, the destination and local time. If arriving by air, add your flight number and luggage count.')],
+['viaturas','car',t('Viaturas','Car hire'),t('Aluguer com ou sem motorista','With or without a driver'),t('Indique os locais de recolha e entrega e o tipo de viatura. Peça a confirmação da caução, quilometragem e seguro antes de decidir.','Tell us the collection and return locations and vehicle type. Ask about the deposit, mileage and insurance before deciding.')],
+['vistos','doc',t('Vistos','Visas'),t('Apoio na preparação de documentos','Document preparation'),t('A equipa orienta sobre os documentos a verificar para a sua nacionalidade, destino e trânsito. A decisão cabe às autoridades competentes. Não envie documentos pessoais neste formulário.','We help you check documentation for your nationality, destination and transit. Authorities make the final decision. Do not send personal documents through this form.')],
+['seguros','doc',t('Seguros de viagem','Travel insurance'),t('Opções para o período da viagem','Options for your travel dates'),t('Peça uma comparação de coberturas para as datas e destinos da viagem. Verifique limites, exclusões e franquias na proposta da seguradora.','Compare cover for your dates and destinations. Check the limits, exclusions and excess in the insurer’s proposal.')],
+['assistencia','case','Meet & Assist',t('Recepção e apoio no aeroporto','Airport welcome and assistance'),t('Indique o aeroporto, voo e horário local. A equipa confirmará o ponto de encontro e a assistência disponível para chegada, partida ou ligação.','Provide the airport, flight and local time. Our team will confirm the meeting point and available support for arrivals, departures or connections.')],
+['charter','plane',t('Voos charter','Charter flights'),t('Fretamento para grupos e missões','Group and mission charters'),t('Partilhe os aeródromos de partida e chegada, datas e número de passageiros. Inclua a estimativa de bagagem para a consulta ao operador.','Share your departure and arrival airfields, dates and group size. Include your estimated baggage for the operator enquiry.')]]
+const ideas=()=>[
+['Zanzibar','Capetown.jpg',t('Praia e descanso','Beach escape'),t('Combine uma visita a Stone Town com dias de praia em Nungwi.','Combine a Stone Town visit with beach days in Nungwi.'),t('4 noites','4 nights')],
+[t('Lisboa','Lisbon'),'Lisboa.avif',t('Cidade e cultura','City and culture'),t('Explore Belém, os bairros históricos e reserve um dia para Sintra.','Explore Belém and the historic quarters, with a day trip to Sintra.'),t('5 noites','5 nights')],
+[t('Pemba','Pemba'),'dubai.avif',t('Mar e aventura','Ocean adventure'),t('Descubra a praia do Wimbe e peça opções de mergulho na região.','Discover Wimbe beach and ask about diving trips in the area.'),t('3 noites','3 nights')]]
+const statuses=()=>[t('Novo','New'),t('Em análise','In review'),t('Cotado','Quoted'),t('Confirmado','Confirmed'),t('Encerrado','Closed')]
+function nav(){return `<nav><a href="#inicio">${logo}</a><div class="links" id="links"><a href="#servicos">${t('Serviços','Services')}</a><a href="#ferias">${t('Pacotes','Packages')}</a><a href="#empresas">${t('Empresas e ONG','Business & NGOs')}</a><a href="#sobre">${t('Sobre nós','About us')}</a></div><button class="lang" id="lang" aria-label="${t('Switch to English','Mudar para português')}">${t('EN','PT')}</button><a class="btn outline" href="#contactos">${icon('phone')}${t('Contactos','Contact')}</a><button class="mobile" id="menu" aria-label="Menu" aria-expanded="false">${icon('menu')}</button></nav>`}
+const pics=['marbarco.avif','destinos/Capetown.jpg','destinos/Lisboa.avif']
+function hero(){return `<header><div class="wrap">${nav()}<div class="hero row"><div><div class="tag">Pemba · ${t('Moçambique','Mozambique')}</div><h1>${t('De Pemba<br><em>para o mundo.</em>','From Pemba<br><em>to the world.</em>')}</h1><p id="caption"></p></div><div class="arrows"><span id="counter"></span><button aria-label="${t('Anterior','Previous')}" id="prev">${icon('left')}</button><button aria-label="${t('Seguinte','Next')}" id="next">${icon('right')}</button></div></div></div></header>`}
+function show(n){slide=(n+3)%3;$('header').style.backgroundImage='linear-gradient(90deg,#001639eb,#00264d88 43%,transparent 86%),linear-gradient(#02193380,transparent 42%),url("imagem/'+pics[slide]+'")';$('#counter').textContent='0'+(slide+1)+' / 03';$('#caption').textContent=[t('Voos, alojamento e férias à sua medida, com o apoio de um consultor em cada etapa da viagem.','Flights, stays and holidays tailored to you, with a travel consultant at every step.'),t('Escolha as datas das férias. Tratamos dos voos, do hotel e dos transferes.','Choose your holiday dates. We arrange flights, hotels and transfers.'),t('Combine uma viagem de trabalho com tempo para conhecer uma nova cidade.','Make time to explore a new city on your next business trip.')][slide]}
+function inner(title,desc){return `<header class="inner"><div class="wrap">${nav()}<a class="crumb" href="#inicio">← ${t('Início','Home')}</a><h1>${title}</h1><p>${desc}</p></div></header>`}
+function catalog(){return `<section class="white"><div class="wrap block"><div class="tag">M&H Global Travel</div><h2>${t('Serviços de viagem','Travel services')}</h2><div class="list">${service().map(([id,ic,n,d])=>`<a class="service" href="#${id}">${icon(ic)}<div>${n}<small>${d}</small></div>${icon('right')}</a>`).join('')}</div></div></section>`}
+function trips(){let live=read('offers').filter(o=>o.until>=today());return `<section class="wrap block"><div class="tag">${t('Pacotes de férias','Holiday packages')}</div><h2>${t('Que viagem tem em mente?','Where will you go next?')}</h2><p class="lead">${t('Ideias de viagem com duração flexível e preço sob consulta. Fotografias ilustrativas.','Flexible itinerary ideas, priced on request. Photos are illustrative.')}</p><div class="cards">${ideas().map(([name,img,style,d,n],i)=>`<a href="#pacotes/${i}" class="card"><img loading="lazy" src="imagem/destinos/${img}" alt=""><small>${style} · ${n}</small><strong>${name}</strong><p>${d}</p><span>${t('Personalizar pacote','Customise package')} ${icon('right')}</span></a>`).join('')}</div><h2 class="flat">${t('Promoções','Offers')}</h2>${live.length?live.map(o=>`<div class="panel"><h3>${esc(en?o.eng:o.pt)}</h3><p>${esc(en?o.de:o.dp)}</p><p>${t('Válida até','Valid through')} ${dateFmt(o.until)}</p><a class="more" href="#pacotes/oferta-${o.id}">${t('Pedir cotação','Request quote')} →</a></div>`).join(''):`<p>${t('Sem campanhas activas.','No active campaigns.')} <a class="more" href="#pacotes">${t('Pedir um pacote personalizado','Request a tailored package')} →</a></p>`}</section>`}
+function business(){return `<article id="business"><div class="wrap"><div class="tag">${t('Empresas · ONG · Projectos','Companies · NGOs · Projects')}</div><h2>${t('Viagens de trabalho<br>em Cabo Delgado e além.','Business travel<br>in Cabo Delgado and beyond.')}</h2><p>${t('Partilhe o itinerário e as necessidades da sua equipa. Preparamos uma proposta para toda a missão.','Share your itinerary and team requirements for a complete travel proposal.')}</p><div class="features">${[[0,t('Rotações de equipas','Team rotations'),t('Voos para grupos, mudanças de turno e deslocações individuais.','Flights for groups, shift changes and individual travel.')],[1,t('Logística no destino','Ground logistics'),t('Alojamento, recepção no aeroporto, transferes e viaturas.','Accommodation, airport reception, transfers and vehicles.')],[8,t('Voos charter','Charter flights'),t('Fretamento para missões com horários ou rotas específicos.','Charters for missions with specific schedules or routes.')]].map(([i,n,d])=>`<div>${icon(service()[i][1])}<h3>${n}</h3><p>${d}</p></div>`).join('')}</div><button id="corporate" class="btn">${t('Pedir proposta corporativa','Request a business proposal')} ${icon('right')}</button></div></article>`}
+function about(){return `<section class="wrap row about block"><img loading="lazy" src="imagem/Imagem3.jpeg.jpg" alt="${t('Equipa da M&H','M&H team')}"><div><div class="tag">${t('Sobre a M&H','About M&H')}</div><h2>${t('Uma equipa em Pemba, perto de si.','Your local team in Pemba.')}</h2><p>${t('Somos uma agência de viagens moçambicana. Ajudamos famílias, profissionais e organizações a comparar opções, compreender as condições dos bilhetes e preparar cada deslocação.','We are a Mozambican travel agency. We help families, professionals and organisations compare options, understand ticket conditions and plan each trip.')}</p><a href="#contactos">${t('Falar com a equipa','Talk to our team')} →</a></div></section>`}
+const footer=()=>`<footer><div class="wrap row"><div><a href="#inicio">${logo}</a><a class="admin" href="#gestao">${t('Gestão local · Prévia','Local management · Preview')}</a></div><div><b>Pemba, Cabo Delgado</b><br>${t('Segunda a sexta','Monday to Friday')} · 08h00–17h00<br>${t('Sábado','Saturday')} · 09h00–13h00</div><div><a href="tel:+258855557732">+258 85 555 7732</a><a href="mailto:travel@mh-globals.com">travel@mh-globals.com</a></div><a class="btn" target="_blank" rel="noopener" href="https://wa.me/258855557732">WhatsApp ${icon('right')}</a></div></footer>`
+const field=(key,label,ph='',type='text',extra='')=>`<label>${label}<input name="${key}" aria-label="${label}" placeholder="${ph}" type="${type}" required maxlength="110" ${extra}></label>`
+const choice=(key,label,opts)=>`<select name="${key}" aria-label="${label}">${opts.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select>`
+const area=(key,label,desc,required='')=>`<label class="wide">${label}<textarea maxlength="550" name="${key}" aria-label="${label}" placeholder="${desc}" ${required}></textarea></label>`
+const airports='Pemba POL,Maputo MPM,Nampula APL,Beira BEW,Tete TET,Nacala MNC,Quelimane UEL,Inhambane INH,Vilanculos VNX,Lichinga VXC,Johannesburg JNB,Cape Town CPT,Lisboa LIS,Dar es Salaam DAR,Zanzibar ZNZ,Dubai DXB,Nairobi NBO,Doha DOH,Luanda LAD,Addis Abeba ADD,Londres LHR,Lagos LOS,Istanbul IST,Guangzhou CAN,Mumbai BOM,Paris CDG'.split(',')
+const shell=()=>`<form class="wrap" id="pedido"><div class="tabs"></div><div class="options"></div><div class="fields"></div><div class="note"></div></form><datalist id="cities">${airports.map(x=>'<option value="'+x.slice(0,-4)+' ('+x.slice(-3)+')">').join('')}</datalist>`
+function fill(form,values){for(let el of form.elements)if(el.name&&Object.hasOwn(values,el.name))el.value=values[el.name]}
+function formUI(i,values={}){
+ active=i
+ const f=$('#pedido'),s=service(),city='list="cities"',dt=(key,l)=>field(key,l,'','date','min="'+today()+'"')
+ const route=field('from',t('Origem','From'),t('De onde?','From where?'),'text',city+' value="Pemba (POL)"')+field('to',t('Destino','To'),t('Para onde?','Where to?'),'text',city)
+ const dest=field('to',t('Destino','Destination'),t('Cidade ou país','City or country'),'text',city)
+ const dates=dt('start',t('Partida','Departure'))+dt('end',t('Regresso','Return'))
+ const trip=choice('trip',t('Viagem','Trip'),[t('Ida e volta','Return'),t('Só ida','One way')])
+ const pax=choice('adults',t('Adultos','Adults'),Array.from({length:10},(_,k)=>(k+1)+t(k?' adultos':' adulto',k?' adults':' adult')))+choice('kids',t('Crianças','Children'),[t('Sem crianças','No children'),...Array.from({length:5},(_,k)=>(k+1)+t(k?' crianças':' criança',k?' children':' child'))])
+ $('.tabs').innerHTML=mode==='inicio'?s.slice(0,5).map(([id,ic,n],j)=>`<button type="button" aria-selected="${i===j}" data-tab="${j}">${icon(ic)}${n}</button>`).join('')+`<button type="button" data-tab="more">${icon('doc')}${t('Outros','More')}</button>`:`<h3>${esc(pack||s[i][2])}</h3>`
+ all('[data-tab]').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='more')location.hash='servicos';else{draft[i]=Object.fromEntries(new FormData(f));let j=+b.dataset.tab;formUI(j,draft[j]||{})}})
+ $('.options').innerHTML=([0,8].includes(i)?trip:'')+(i===8?field('group',t('Passageiros','Passengers'),'','number','min="1" value="4"'):pax)+[
+ choice('class',t('Classe','Class'),[t('Económica','Economy'),t('Executiva','Business'),t('Primeira classe','First class')])+choice('bag',t('Bagagem','Baggage'),[t('Com bagagem','Checked bag'),t('Sem bagagem','No checked bag')]),
+ choice('rooms',t('Quartos','Rooms'),[1,2,3,4,5].map(x=>x+t(x===1?' quarto':' quartos',x===1?' room':' rooms')))+choice('bed',t('Camas','Beds'),[t('Cama de casal','Double bed'),t('Camas separadas','Twin beds'),t('Flexível','Flexible')]),
+ choice('plan',t('Regime','Meals'),[t('Pequeno-almoço','Breakfast'),t('Meia pensão','Half board'),t('Tudo incluído','All inclusive')]),
+ choice('return',t('Serviço','Service'),[t('Só ida','One way'),t('Ida e volta','Return')]),
+ choice('driver',t('Motorista','Driver'),[t('Sem motorista','Self-drive'),t('Com motorista','With driver')]),
+ choice('reason',t('Motivo','Purpose'),[t('Turismo','Tourism'),t('Negócios','Business'),t('Trânsito','Transit')]),'',
+ choice('assist',t('Assistência','Assistance'),[t('Chegada','Arrival'),t('Partida','Departure'),t('Ligação','Connection')]),''][i]
+ const pickup=field('pickup',t('Recolha','Pick-up'),t('Local','Location'))
+ $('.fields').innerHTML=[route+dates,dest+field('hotel',t('Hotel ou zona','Hotel or area'),t('Nome ou flexível','Name or flexible'))+dt('start','Check-in')+dt('end','Check-out'),route+dates,pickup+field('drop',t('Destino','Drop-off'))+dt('start',t('Data','Date'))+field('time',t('Hora','Time'),'','time'),pickup+field('drop',t('Entrega','Drop-off'))+dt('start',t('Início','Start'))+dt('end',t('Fim','End')),field('nation',t('Nacionalidade','Nationality'))+dest+dates,route+dates,field('airport',t('Aeroporto','Airport'),'','text',city)+field('flight',t('Voo','Flight'),'TM460')+dt('start',t('Data','Date'))+field('time',t('Hora','Time'),'','time'),route+dates][i]+`<button class="btn">${t('Pedir cotação','Request quote')} ${icon('right')}</button>`
+ $('.note').innerHTML=icon('info')+t('Reveja o pedido antes de o enviar por WhatsApp. Preços e disponibilidade sujeitos a confirmação.','Review before sending via WhatsApp. Prices and availability are subject to confirmation.')+`<a href="#${mode==='inicio'?s[i][0]:'servicos'}">${mode==='inicio'?t('Detalhes do serviço','Service details'):t('Todos os serviços','All services')} →</a>`
+ const e=f.elements
+ if(e.from){let btn=document.createElement('button');btn.type='button';btn.className='swap';btn.setAttribute('aria-label',t('Inverter rota','Swap route'));btn.innerHTML=icon('swap');e.from.parentNode.append(btn);btn.onclick=()=>{[e.from.value,e.to.value]=[e.to.value,e.from.value];e.to.setCustomValidity('')}}
+ function sync(){
+ if(e.trip){e.end.disabled=e.end.parentNode.hidden=e.trip.value==='1';$('.fields').classList.toggle('short',e.end.disabled)}
+ if(e.return&&e.return.value==='1'&&!e.end){$('.fields .btn').insertAdjacentHTML('beforebegin',dt('end',t('Regresso','Return'))+field('back',t('Hora de regresso','Return time'),'','time'))}
+ if(e.return&&e.return.value==='0'&&e.end){e.end.parentNode.remove();e.back.parentNode.remove()}
+ if(e.end){let min=e.start.value||today();if(i===1&&e.start.value){let d=new Date(min+'T12:00Z');d.setUTCDate(d.getUTCDate()+1);min=d.toISOString().slice(0,10)}e.end.min=min}
  }
- if(i===3){
- const opt=$('[name=Serviço]')
- opt.onchange=()=>{
- if(opt.selectedIndex){$('.fields .btn').insertAdjacentHTML('beforebegin',date('Regresso')+field('Hora de regresso','','time'));$('[name=Regresso]').min=$('[name=Data]').value||today}
- else all('.fields label').slice(4).forEach(l=>l.remove())
+ fill(f,values);sync();fill(f,values)
+ f.oninput=()=>{for(const el of f.elements)el.setCustomValidity('');sync()}
+ f.onsubmit=event=>{
+ event.preventDefault()
+ if(e.from&&e.from.value.trim().toLowerCase()===e.to.value.trim().toLowerCase())e.to.setCustomValidity(t('Escolha outro destino.','Choose a different destination.'))
+ if(e.back&&e.start.value===e.end.value&&e.back.value<=e.time.value)e.back.setCustomValidity(t('Escolha uma hora posterior à partida.','Choose a later return time.'))
+ if(!valid(f))return
+ let kids=Number(e.kids?.value||0)
+ openDetails(false,kids)
  }
- $('[name=Data]').onchange=e=>{if($('[name=Regresso]'))$('[name=Regresso]').min=e.target.value||today}
- }
- const [start,end]=all('.fields input[type=date]')
- if(end)start.onchange=()=>{end.min=start.value||today;if(end.value<end.min)end.value=''}
- if(!i)$('[name=Viagem]').onchange=e=>{end.disabled=end.parentNode.hidden=e.target.selectedIndex===1;end.parentNode.style.display=end.disabled?'none':''}
 }
-all('[role=tab]').forEach((b,i)=>b.onclick=()=>render(i));render(0)
-all('.card').forEach(b=>b.onclick=()=>{render(2,b.dataset.theme);location.hash='pedido';$('#pedido').scrollIntoView()})
-const modal=$('#modal'),company=$('#company')
-company.innerHTML=field('Organização','Empresa ou ONG')+field('Pessoa de contacto','Nome')+field('Viajantes','Quantidade','number','min="1"')+'<label>Tipo de apoio'+select('Apoio',['Rotação de equipas','Logística no destino','Voos charter','Viagem completa'])+'</label><label>Itinerário, datas e necessidades<textarea name="Missão" required maxlength="700" placeholder="Indique o trajecto, as datas e os serviços pretendidos"></textarea></label><button class="btn">Rever pedido '+icon('right')+'</button>'
-function view(edit){company.hidden=!edit;$('#review').hidden=edit;$('#title').textContent=edit?'Proposta corporativa':'Rever pedido';if(!modal.open)modal.showModal();modal.scrollTop=0}
-$('#corporate').onclick=()=>view(true);$('#close').onclick=()=>modal.close()
-$('#edit').onclick=()=>corp?view(true):modal.close()
-function review(e){
- e.preventDefault();corp=e.target===company
- const data=new FormData(e.target)
- const msg=['Olá, M&H Global Travel!',corp?'Gostaria de solicitar uma proposta corporativa.':'Gostaria de solicitar uma cotação de '+services[active].toLowerCase()+'.','',...Array.from(data,([k,v])=>k+': '+(/^\d{4}-\d\d-\d\d$/.test(v)?v.split('-').reverse().join('/'):v.trim()))].join('\n')
- $('#summary').textContent=msg;$('#send').href='https://wa.me/258855557732?text='+encodeURIComponent(msg);view(false)
+function valid(f){for(let x of f.elements)if(x.required&&!x.value.trim()){x.value='';return f.reportValidity()}return f.reportValidity()}
+function lines(f){return Array.from(f.elements).filter(x=>x.name&&!x.disabled&&x.value.trim()).map(x=>x.getAttribute('aria-label')+': '+(x.tagName==='SELECT'?x.selectedOptions[0].text:x.type==='date'?dateFmt(x.value):x.value.trim()))}
+function pop(title,body){modal.innerHTML=`<div class="row"><h2 id="title">${title}</h2><button id="close" aria-label="${t('Fechar','Close')}">×</button></div>${body}`;$('#close').onclick=()=>modal.close();if(!modal.open)modal.showModal();modal.scrollTop=0}
+function openDetails(corp,kids=0,data={}){
+ const serviceName=corp?t('Proposta corporativa','Business proposal'):service()[active][2]
+ const details=corp?field('org',t('Organização','Organisation'))+field('contact',t('Pessoa de contacto','Contact person'))+field('count',t('Viajantes','Travellers'),'','number','min="1"')+choice('support',t('Apoio','Support'),[t('Rotação de equipas','Team rotations'),t('Logística no destino','Ground logistics'),t('Voos charter','Charter flights'),t('Viagem completa','Full trip')])+area('mission',t('Itinerário, datas e necessidades','Itinerary, dates and requirements'),'','required'):Array.from({length:kids},(_,n)=>field('age'+n,t('Idade na partida · Criança ','Age on departure · Child ')+(n+1),'0–17','number','min="0" max="17"')).join('')+area('extra',t('Observações (opcional)','Notes (optional)'),t('Preferências, orçamento ou assistência especial','Preferences, budget or special assistance'))
+ pop(serviceName,`<form id="extra">${corp?'':'<div id="summary">'+esc([pack,...lines($('#pedido'))].filter(Boolean).join('\n'))+'</div>'}${details}<p class="note">${t('Evite dados sensíveis. O pedido só é enviado quando confirmar no WhatsApp.','Avoid sensitive data. Your request is sent only when you confirm in WhatsApp.')}</p><button class="btn">${t('Rever mensagem','Review message')} →</button></form>`)
+ let form=$('#extra');fill(form,data)
+ form.onsubmit=event=>{
+ event.preventDefault();if(!valid(form))return
+ const values=Object.fromEntries(new FormData(form)),msg=[t('Olá, M&H Global Travel!','Hello, M&H Global Travel!'),t('Pedido de cotação · ','Quote request · ')+serviceName,'',...(corp?[]:[...(pack?[pack]:[]),...lines($('#pedido'))]),...lines(form)].join('\n')
+ pop(t('Rever pedido','Review request'),`<div id="summary">${esc(msg)}</div><button id="edit">← ${t('Editar','Edit')}</button><a class="btn" target="_blank" rel="noopener" id="send" href="https://wa.me/258855557732?text=${encodeURIComponent(msg)}">${t('Continuar no WhatsApp','Continue to WhatsApp')} →</a><p class="note">${t('Pode guardar uma cópia de teste no painel deste navegador.','You can save a test copy to this browser’s dashboard.')}</p><button id="keep" class="more">${t('Guardar cópia local','Save local copy')}</button>`)
+ $('#edit').onclick=()=>openDetails(corp,kids,values)
+ $('#keep').onclick=()=>{save('leads',[{id:crypto.randomUUID(),date:today(),name:serviceName,msg,state:0,owner:''},...read('leads')]);$('#keep').disabled=true;$('#keep').textContent=t('Guardado em Gestão local','Saved to local management')}
+ }
 }
-company.onsubmit=$('#pedido').onsubmit=review
+let filter='all',editing=''
+function admin(){
+ const leads=read('leads'),offers=read('offers'),st=statuses()
+ return `<section class="wrap block"><div class="panel"><h3>${t('Acompanhamento de pedidos','Request tracking')}</h3><p>${t('Apenas cópias guardadas explicitamente na revisão. Não confirma envios nem vendas. Use dados fictícios.','Only copies explicitly saved during review. This does not confirm messages or sales. Use fictional data.')}</p><div class="stats">${st.map((n,i)=>'<div>'+n+'<b>'+leads.filter(l=>l.state===i).length+'</b></div>').join('')}</div><div class="row"><select id="filter" aria-label="${t('Estado','Status')}"><option value="all">${t('Todos os estados','All statuses')}</option>${st.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')}</select><a class="more" href="#inicio">${t('Criar pedido','Create request')} →</a></div><div id="rows"></div></div>
+ <div class="panel"><h3>${t('Campanhas de férias','Holiday campaigns')}</h3><p>${t('Uma campanha guardada aparece em Pacotes neste navegador até ao fim da data indicada, hora de Maputo.','Saved offers appear under Packages in this browser through the selected date, Maputo time.')}</p><form class="grid" id="offer">${field('pt','Título · PT')+field('eng','Title · EN')+area('dp','Condições · PT','','required')+area('de','Terms · EN','','required')+field('until',t('Validade','Valid through'),'','date','min="'+today()+'"')}<button class="btn">${t('Guardar campanha','Save campaign')}</button></form><br>${offers.map(o=>`<div class="record row"><b>${esc(en?o.eng:o.pt)} · ${dateFmt(o.until)} · ${o.until<today()?t('Expirada','Expired'):t('Activa','Active')}</b><button class="more" data-change="${o.id}">${t('Editar','Edit')}</button><button class="danger" data-remove="${o.id}">${t('Remover','Remove')}</button></div>`).join('')}<a href="#ferias" class="more">${t('Ver pacotes e promoções','See packages and offers')} →</a></div></section>`
+}
+function manage(){
+ const st=statuses()
+ function rows(){
+ let list=read('leads').filter(l=>filter==='all'||l.state===Number(filter))
+ $('#rows').innerHTML=list.map(l=>`<div class="record" data-id="${l.id}"><div class="row"><b>${esc(l.name)} · ${dateFmt(l.date)}</b>${choice('state',t('Estado','Status'),st)}<label>${t('Consultor','Consultant')}<input maxlength="55" value="${esc(l.owner)}"></label><button class="danger">${t('Remover','Remove')}</button></div><details><summary>${t('Mensagem','Message')}</summary><p>${esc(l.msg)}</p></details></div>`).join('')||'<p class="note">'+t('Sem pedidos neste estado.','No requests in this view.')+'</p>'
+ all('[data-id]').forEach((el,i)=>{
+ const l=list[i],sel=el.querySelector('select')
+ sel.value=l.state
+ function update(){save('leads',read('leads').map(x=>x.id===l.id?l:x))}
+ el.querySelector('input').oninput=e=>{l.owner=e.target.value;update()}
+ sel.onchange=()=>{l.state=Number(sel.value);update();render(true)}
+ el.querySelector('button').onclick=()=>remove('leads',l.id)
+ })
+ }
+ function remove(k,id){if(confirm(t('Remover este registo local?','Remove this local record?'))){save(k,read(k).filter(x=>x.id!==id));editing='';render(true)}}
+ $('#filter').value=filter;$('#filter').onchange=e=>{filter=e.target.value;rows()};rows()
+ const f=$('#offer')
+ const edit=id=>{editing=id;fill(f,read('offers').find(x=>x.id===id)||{});f.elements.pt.focus()}
+ if(editing)edit(editing)
+ all('[data-change]').forEach(b=>b.onclick=()=>edit(b.dataset.change))
+ all('[data-remove]').forEach(b=>b.onclick=()=>remove('offers',b.dataset.remove))
+ f.onsubmit=e=>{e.preventDefault();if(!valid(f))return;const o={...Object.fromEntries(new FormData(f)),id:editing||crypto.randomUUID()};save('offers',[o,...read('offers').filter(x=>x.id!==o.id)]);editing='';render(true);$('#offer').scrollIntoView()}
+}
+function render(keep=false){
+ const old=keep?window.scrollY:0
+ const [path,param]=location.hash.slice(1).split('/')
+ const services=service(),idx=services.findIndex(x=>x[0]===path)
+ mode=idx>=0||['gestao','empresas','sobre','contactos','servicos','ferias'].includes(path)?path:'inicio'
+ let heading='',description='',body='',values={},formIndex=-1
+ pack=''
+ if(mode==='inicio'){formIndex=keep?active:0;body=shell()+trips()+business()+catalog()+about()}
+ else if(idx>=0){
+ formIndex=idx;heading=services[idx][2];description=services[idx][4]
+ if(idx===2){
+ const idea=['0','1','2'].includes(param)?ideas()[param]:null,promo=read('offers').find(o=>'oferta-'+o.id===param&&o.until>=today())
+ if(Array.isArray(idea)){pack=idea[0]+' · '+idea[4];description=idea[3]+' '+description;values.to=['Zanzibar (ZNZ)','Lisboa (LIS)','Pemba (POL)'][param];if(param==='2')values.from=''}
+ if(promo){pack=en?promo.eng:promo.pt;description=esc(en?promo.de:promo.dp)}
+ }
+ body=shell()+(idx===2?trips():'')+catalog()
+ }else if(mode==='gestao'){heading=t('Gestão local','Local management');description=t('Prévia privada. Os dados ficam apenas neste navegador e podem perder-se se limpar o armazenamento.','Private preview. Data stays in this browser and may be lost if storage is cleared.');body=admin()}
+ else if(mode==='ferias'){heading=t('Pacotes e promoções','Packages and offers');body=trips()}
+ else if(mode==='empresas'){heading=t('Empresas e ONG','Business & NGOs');body=business()+catalog()}
+ else if(mode==='sobre'){heading=t('Sobre nós','About us');body=about()+business()}
+ else if(mode==='contactos'){heading=t('Fale connosco','Contact us');description=t('Contacte a nossa equipa em Pemba por telefone, WhatsApp ou e-mail.','Reach our Pemba team by phone, WhatsApp or email.')}
+ else{heading=t('Os nossos serviços','Our services');body=catalog()+business()}
+ document.documentElement.lang=en?'en':'pt-MZ';document.title=(heading||t('De Pemba para o mundo','From Pemba to the world'))+' | M&H Global Travel'
+ app.innerHTML=(mode==='inicio'?hero():inner(heading,description))+'<main>'+body+'</main>'+footer()
+ if(formIndex>=0)formUI(formIndex,{...values,...draft[formIndex]})
+ if(mode==='inicio'){show(slide);$('#prev').onclick=()=>show(slide-1);$('#next').onclick=()=>show(slide+1)}
+ if(mode==='gestao')manage()
+ if($('#corporate'))$('#corporate').onclick=()=>openDetails(true)
+ $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('#links').classList.toggle('open'))
+ $('#links').onclick=()=>{$('#links').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}
+ $('#lang').onclick=()=>{
+ if($('#pedido'))draft[active]=Object.fromEntries(new FormData($('#pedido')))
+ const offer=$('#offer')?Object.fromEntries(new FormData($('#offer'))):null
+ en=!en;localStorage.setItem('mh.lang',en?'en':'pt');render(true);if(offer)fill($('#offer'),offer)
+ }
+ window.scrollTo({top:old,behavior:'instant'})
+}
+window.onhashchange=()=>{modal.close();const f=$('#pedido');draft=f&&mode==='inicio'&&location.hash==='#'+service()[active][0]?{[active]:Object.fromEntries(new FormData(f))}:{};editing='';render()}
+render()
+
 </script></body></html>
